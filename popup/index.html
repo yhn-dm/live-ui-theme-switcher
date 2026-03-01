@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live UI Theme Switcher</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-header">
+    <h1 class="popup-title">Theme Switcher</h1>
+    <button type="button" id="btn-options" class="link-options">Manage palettes</button>
+  </div>
+  <div id="empty-message" class="empty-message" hidden>
+    No palette. Add palettes in options or use a default palette.
+  </div>
+  <div id="palette-section" class="palette-section">
+    <label class="section-label">Palettes</label>
+    <div id="palette-list" class="palette-list" role="list"></div>
+  </div>
+  <p class="disclaimer" id="disclaimer">Some elements may not change (CSS specificity). Preview only — no data sent.</p>
+  <div id="status" class="status" aria-live="polite"></div>
+  <div class="actions">
+    <button type="button" id="btn-apply" class="btn btn-apply">Apply</button>
+    <button type="button" id="btn-reset" class="btn btn-reset">Reset</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

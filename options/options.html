@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Options — Live UI Theme Switcher</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>Live UI Theme Switcher</h1>
+      <p class="subtitle">Manage palettes and application settings</p>
+    </header>
+
+    <section class="section settings-section">
+      <h2>Application settings</h2>
+      <div class="form-group">
+        <label for="maxNodes">Max elements to traverse (coverage)</label>
+        <select id="maxNodes">
+          <option value="3000">3000 (fast)</option>
+          <option value="5000">5000</option>
+          <option value="10000">10000 (maximum)</option>
+        </select>
+      </div>
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="fallbackOverride">
+        <label for="fallbackOverride">Global fallback: apply text/background color (body, body *) on uncovered elements</label>
+      </div>
+      <button type="button" id="btn-save-settings" class="btn btn-primary">Save settings</button>
+      <p id="settings-status" class="status-msg" aria-live="polite"></p>
+    </section>
+
+    <section class="section palettes-section">
+      <h2>Palettes</h2>
+      <div id="palette-list" class="palette-list"></div>
+      <button type="button" id="btn-add-palette" class="btn btn-secondary">Add a palette</button>
+
+      <div id="palette-form" class="palette-form" hidden>
+        <h3 id="form-title">New palette</h3>
+        <input type="hidden" id="edit-index" value="-1">
+        <div class="form-group">
+          <label for="palette-name">Name</label>
+          <input type="text" id="palette-name" placeholder="e.g. Dark, Material…" maxlength="80">
+        </div>
+        <div class="form-group">
+          <label>Colors (hex)</label>
+          <div id="color-inputs" class="color-inputs"></div>
+          <button type="button" id="btn-add-color" class="btn btn-small">+ Color</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="btn-save-palette" class="btn btn-primary">Save</button>
+          <button type="button" id="btn-cancel-palette" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+      <p id="palette-status" class="status-msg" aria-live="polite"></p>
+    </section>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

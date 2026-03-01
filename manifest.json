@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Live UI Theme Switcher",
+  "version": "1.0.0",
+  "description": "Preview a color palette on the page by temporarily modifying styles; reversible (Reset).",
+  "permissions": ["storage", "activeTab", "scripting", "tabs"],
+  "action": {
+    "default_popup": "popup/index.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  }
+}
